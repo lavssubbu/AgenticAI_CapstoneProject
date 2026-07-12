@@ -1,0 +1,178 @@
+{
+  "sample_truth_tables": [
+    {
+      "expression": "A",
+      "variables": ["A"],
+      "rows": [
+        {"A": 0, "result": 0},
+        {"A": 1, "result": 1}
+      ],
+      "classification": "satisfiable"
+    },
+    {
+      "expression": "¬A",
+      "variables": ["A"],
+      "rows": [
+        {"A": 0, "result": 1},
+        {"A": 1, "result": 0}
+      ],
+      "classification": "satisfiable"
+    },
+    {
+      "expression": "A ∧ B",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 0},
+        {"A": 0, "B": 1, "result": 0},
+        {"A": 1, "B": 0, "result": 0},
+        {"A": 1, "B": 1, "result": 1}
+      ],
+      "classification": "satisfiable"
+    },
+    {
+      "expression": "A ∨ B",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 0},
+        {"A": 0, "B": 1, "result": 1},
+        {"A": 1, "B": 0, "result": 1},
+        {"A": 1, "B": 1, "result": 1}
+      ],
+      "classification": "satisfiable"
+    },
+    {
+      "expression": "A ⊕ B",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 0},
+        {"A": 0, "B": 1, "result": 1},
+        {"A": 1, "B": 0, "result": 1},
+        {"A": 1, "B": 1, "result": 0}
+      ],
+      "classification": "satisfiable"
+    },
+    {
+      "expression": "A → B",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 1},
+        {"A": 0, "B": 1, "result": 1},
+        {"A": 1, "B": 0, "result": 0},
+        {"A": 1, "B": 1, "result": 1}
+      ],
+      "classification": "satisfiable",
+      "notes": "False only when antecedent is true and consequent is false"
+    },
+    {
+      "expression": "A ↔ B",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 1},
+        {"A": 0, "B": 1, "result": 0},
+        {"A": 1, "B": 0, "result": 0},
+        {"A": 1, "B": 1, "result": 1}
+      ],
+      "classification": "satisfiable",
+      "notes": "True when both have the same value"
+    },
+    {
+      "expression": "A ∨ ¬A",
+      "variables": ["A"],
+      "rows": [
+        {"A": 0, "result": 1},
+        {"A": 1, "result": 1}
+      ],
+      "classification": "tautology",
+      "notes": "Law of Excluded Middle"
+    },
+    {
+      "expression": "A ∧ ¬A",
+      "variables": ["A"],
+      "rows": [
+        {"A": 0, "result": 0},
+        {"A": 1, "result": 0}
+      ],
+      "classification": "contradiction",
+      "notes": "Law of Non-Contradiction"
+    },
+    {
+      "expression": "¬(A ∧ B)",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 1},
+        {"A": 0, "B": 1, "result": 1},
+        {"A": 1, "B": 0, "result": 1},
+        {"A": 1, "B": 1, "result": 0}
+      ],
+      "classification": "satisfiable",
+      "equivalent_to": "¬A ∨ ¬B",
+      "notes": "De Morgan's Law demonstration"
+    },
+    {
+      "expression": "¬(A ∨ B)",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 1},
+        {"A": 0, "B": 1, "result": 0},
+        {"A": 1, "B": 0, "result": 0},
+        {"A": 1, "B": 1, "result": 0}
+      ],
+      "classification": "satisfiable",
+      "equivalent_to": "¬A ∧ ¬B",
+      "notes": "De Morgan's Law demonstration"
+    },
+    {
+      "expression": "A ∧ (B ∨ C)",
+      "variables": ["A", "B", "C"],
+      "rows": [
+        {"A": 0, "B": 0, "C": 0, "result": 0},
+        {"A": 0, "B": 0, "C": 1, "result": 0},
+        {"A": 0, "B": 1, "C": 0, "result": 0},
+        {"A": 0, "B": 1, "C": 1, "result": 0},
+        {"A": 1, "B": 0, "C": 0, "result": 0},
+        {"A": 1, "B": 0, "C": 1, "result": 1},
+        {"A": 1, "B": 1, "C": 0, "result": 1},
+        {"A": 1, "B": 1, "C": 1, "result": 1}
+      ],
+      "classification": "satisfiable",
+      "equivalent_to": "(A ∧ B) ∨ (A ∧ C)",
+      "notes": "Distributive Law demonstration"
+    },
+    {
+      "expression": "(A → B) ∧ A",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 0},
+        {"A": 0, "B": 1, "result": 0},
+        {"A": 1, "B": 0, "result": 0},
+        {"A": 1, "B": 1, "result": 1}
+      ],
+      "classification": "satisfiable",
+      "notes": "Modus Ponens premise — entails B when true"
+    },
+    {
+      "expression": "A ↑ B",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 1},
+        {"A": 0, "B": 1, "result": 1},
+        {"A": 1, "B": 0, "result": 1},
+        {"A": 1, "B": 1, "result": 0}
+      ],
+      "classification": "satisfiable",
+      "notes": "NAND — functionally complete on its own"
+    },
+    {
+      "expression": "A ↓ B",
+      "variables": ["A", "B"],
+      "rows": [
+        {"A": 0, "B": 0, "result": 1},
+        {"A": 0, "B": 1, "result": 0},
+        {"A": 1, "B": 0, "result": 0},
+        {"A": 1, "B": 1, "result": 0}
+      ],
+      "classification": "satisfiable",
+      "notes": "NOR — functionally complete on its own"
+    }
+  ]
+}

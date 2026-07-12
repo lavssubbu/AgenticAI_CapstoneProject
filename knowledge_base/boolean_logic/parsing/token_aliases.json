@@ -1,0 +1,138 @@
+{
+  "token_aliases": {
+    "NOT": {
+      "canonical": "NOT",
+      "symbols": ["¬", "~", "!", "NOT", "not"],
+      "arity": "unary",
+      "position": "prefix"
+    },
+    "AND": {
+      "canonical": "AND",
+      "symbols": ["∧", "&", "&&", "AND", "and", "·", "*"],
+      "arity": "binary",
+      "position": "infix"
+    },
+    "OR": {
+      "canonical": "OR",
+      "symbols": ["∨", "|", "||", "OR", "or", "+"],
+      "arity": "binary",
+      "position": "infix"
+    },
+    "XOR": {
+      "canonical": "XOR",
+      "symbols": ["⊕", "XOR", "xor", "EXOR", "EOR"],
+      "arity": "binary",
+      "position": "infix",
+      "note": "^ excluded due to potential conflict with exponentiation notation"
+    },
+    "NAND": {
+      "canonical": "NAND",
+      "symbols": ["↑", "NAND", "nand"],
+      "arity": "binary",
+      "position": "infix"
+    },
+    "NOR": {
+      "canonical": "NOR",
+      "symbols": ["↓", "NOR", "nor"],
+      "arity": "binary",
+      "position": "infix"
+    },
+    "IMPLIES": {
+      "canonical": "IMPLIES",
+      "symbols": ["→", "=>", "->", "IMPLIES", "implies", "IMP", "imp"],
+      "arity": "binary",
+      "position": "infix",
+      "associativity": "right"
+    },
+    "IFF": {
+      "canonical": "IFF",
+      "symbols": ["↔", "<=>", "IFF", "iff", "XNOR", "xnor", "⟺", "≡"],
+      "arity": "binary",
+      "position": "infix"
+    }
+  },
+  "constants": {
+    "TRUE": {
+      "canonical": "TRUE",
+      "symbols": ["1", "T", "TRUE", "true", "True"],
+      "value": true
+    },
+    "FALSE": {
+      "canonical": "FALSE",
+      "symbols": ["0", "F", "FALSE", "false", "False"],
+      "value": false
+    }
+  },
+  "grouping": {
+    "open": ["(", "[", "{"],
+    "close": [")", "]", "}"],
+    "note": "Only () are standard; [] and {} may be accepted optionally"
+  },
+  "normalization_rules": [
+    {
+      "input_symbol": "&&",
+      "canonical": "AND",
+      "language_origin": "C/C++/Java/JavaScript/Python"
+    },
+    {
+      "input_symbol": "||",
+      "canonical": "OR",
+      "language_origin": "C/C++/Java/JavaScript/Python"
+    },
+    {
+      "input_symbol": "!",
+      "canonical": "NOT",
+      "language_origin": "C/C++/Java/JavaScript"
+    },
+    {
+      "input_symbol": "~",
+      "canonical": "NOT",
+      "language_origin": "Digital logic / C bitwise (context-sensitive)"
+    },
+    {
+      "input_symbol": "=>",
+      "canonical": "IMPLIES",
+      "language_origin": "Logic textbooks / Isabelle / Lean"
+    },
+    {
+      "input_symbol": "<=>",
+      "canonical": "IFF",
+      "language_origin": "Logic textbooks / Isabelle / Lean"
+    },
+    {
+      "input_symbol": "·",
+      "canonical": "AND",
+      "language_origin": "Digital electronics notation"
+    },
+    {
+      "input_symbol": "+",
+      "canonical": "OR",
+      "language_origin": "Digital electronics / Boolean algebra notation"
+    },
+    {
+      "input_symbol": "*",
+      "canonical": "AND",
+      "language_origin": "Boolean algebra notation (rare)"
+    }
+  ],
+  "reserved_words": [
+    "AND", "OR", "NOT", "XOR", "NAND", "NOR", "IMPLIES", "IFF", "XNOR",
+    "TRUE", "FALSE", "T", "F",
+    "and", "or", "not", "xor", "nand", "nor", "implies", "iff", "xnor",
+    "true", "false"
+  ],
+  "unicode_support": {
+    "enabled": true,
+    "characters": {
+      "¬": "U+00AC NOT SIGN",
+      "∧": "U+2227 LOGICAL AND",
+      "∨": "U+2228 LOGICAL OR",
+      "⊕": "U+2295 CIRCLED PLUS",
+      "→": "U+2192 RIGHTWARDS ARROW",
+      "↔": "U+2194 LEFT RIGHT ARROW",
+      "↑": "U+2191 UPWARDS ARROW (Sheffer stroke)",
+      "↓": "U+2193 DOWNWARDS ARROW (Peirce arrow)",
+      "⟺": "U+27FA LONG LEFT RIGHT DOUBLE ARROW"
+    }
+  }
+}

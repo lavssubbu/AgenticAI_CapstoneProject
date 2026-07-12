@@ -1,0 +1,120 @@
+{
+  "cnf_dnf_examples": [
+    {
+      "id": "EX001",
+      "original": "A → B",
+      "cnf": "(¬A ∨ B)",
+      "dnf": "¬A ∨ B",
+      "steps_cnf": [
+        "Eliminate →: ¬A ∨ B",
+        "Already in CNF (single clause)"
+      ],
+      "notes": "Implication is directly a CNF clause"
+    },
+    {
+      "id": "EX002",
+      "original": "A ↔ B",
+      "cnf": "(¬A ∨ B) ∧ (¬B ∨ A)",
+      "dnf": "(A ∧ B) ∨ (¬A ∧ ¬B)",
+      "steps_cnf": [
+        "Eliminate ↔: (A → B) ∧ (B → A)",
+        "Eliminate →: (¬A ∨ B) ∧ (¬B ∨ A)",
+        "Already in CNF"
+      ],
+      "steps_dnf": [
+        "Eliminate ↔: (A → B) ∧ (B → A)",
+        "Eliminate →: (¬A ∨ B) ∧ (¬B ∨ A)",
+        "Distribute: (¬A ∧ ¬B) ∨ (¬A ∧ A) ∨ (B ∧ ¬B) ∨ (B ∧ A)",
+        "Simplify: (¬A ∧ ¬B) ∨ FALSE ∨ FALSE ∨ (A ∧ B)",
+        "Result: (A ∧ B) ∨ (¬A ∧ ¬B)"
+      ]
+    },
+    {
+      "id": "EX003",
+      "original": "¬(A ∨ B)",
+      "cnf": "(¬A) ∧ (¬B)",
+      "dnf": "¬A ∧ ¬B",
+      "steps_cnf": [
+        "Apply De Morgan's: ¬A ∧ ¬B",
+        "Two unit clauses: (¬A) ∧ (¬B)"
+      ]
+    },
+    {
+      "id": "EX004",
+      "original": "¬(A ∧ B)",
+      "cnf": "(¬A ∨ ¬B)",
+      "dnf": "¬A ∨ ¬B",
+      "steps_cnf": [
+        "Apply De Morgan's: ¬A ∨ ¬B",
+        "Already one clause: (¬A ∨ ¬B)"
+      ]
+    },
+    {
+      "id": "EX005",
+      "original": "A ∨ (B ∧ C)",
+      "cnf": "(A ∨ B) ∧ (A ∨ C)",
+      "dnf": "A ∨ (B ∧ C)",
+      "steps_cnf": [
+        "Already NNF",
+        "Distribute OR over AND: (A ∨ B) ∧ (A ∨ C)"
+      ],
+      "steps_dnf": [
+        "Already in DNF (OR of terms where each term is AND of literals)"
+      ]
+    },
+    {
+      "id": "EX006",
+      "original": "(A ∧ B) ∨ (C ∧ D)",
+      "cnf": "(A ∨ C) ∧ (A ∨ D) ∧ (B ∨ C) ∧ (B ∨ D)",
+      "dnf": "(A ∧ B) ∨ (C ∧ D)",
+      "steps_cnf": [
+        "Distribute outer OR: (A ∧ B) ∨ (C ∧ D)",
+        "Distribute C∧D over (A∧B): ((A∧B)∨C) ∧ ((A∧B)∨D)",
+        "Distribute further: (A∨C)∧(B∨C)∧(A∨D)∧(B∨D)"
+      ]
+    },
+    {
+      "id": "EX007",
+      "original": "(A ∨ B) ∧ (C ∨ D)",
+      "cnf": "(A ∨ B) ∧ (C ∨ D)",
+      "dnf": "(A ∧ C) ∨ (A ∧ D) ∨ (B ∧ C) ∨ (B ∧ D)",
+      "steps_dnf": [
+        "Distribute AND over OR",
+        "Step 1: A ∧ (C ∨ D) ∨ B ∧ (C ∨ D)",
+        "Step 2: (A ∧ C) ∨ (A ∧ D) ∨ (B ∧ C) ∨ (B ∧ D)"
+      ]
+    },
+    {
+      "id": "EX008",
+      "original": "¬(A → B)",
+      "cnf": "(A) ∧ (¬B)",
+      "dnf": "A ∧ ¬B",
+      "steps_cnf": [
+        "Negate implication: A ∧ ¬B",
+        "Two unit clauses: (A) ∧ (¬B)"
+      ]
+    },
+    {
+      "id": "EX009",
+      "original": "A → (B ∧ C)",
+      "cnf": "(¬A ∨ B) ∧ (¬A ∨ C)",
+      "dnf": "¬A ∨ (B ∧ C)",
+      "steps_cnf": [
+        "Eliminate →: ¬A ∨ (B ∧ C)",
+        "Distribute OR: (¬A ∨ B) ∧ (¬A ∨ C)"
+      ]
+    },
+    {
+      "id": "EX010",
+      "original": "(A ∧ B) → C",
+      "cnf": "(¬A ∨ ¬B ∨ C)",
+      "dnf": "¬A ∨ ¬B ∨ C",
+      "steps_cnf": [
+        "Eliminate →: ¬(A ∧ B) ∨ C",
+        "De Morgan's: (¬A ∨ ¬B) ∨ C",
+        "Flatten OR: ¬A ∨ ¬B ∨ C",
+        "Single clause: (¬A ∨ ¬B ∨ C)"
+      ]
+    }
+  ]
+}

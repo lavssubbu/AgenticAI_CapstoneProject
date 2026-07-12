@@ -1,0 +1,100 @@
+{
+  "sample_sat_problems": [
+    {
+      "id": "SAT001",
+      "name": "Simple Satisfiable",
+      "variables": ["A", "B"],
+      "cnf_clauses": [["A", "B"], ["-A", "B"]],
+      "satisfiable": true,
+      "satisfying_assignment": {"A": false, "B": true},
+      "notes": "B=TRUE satisfies both clauses"
+    },
+    {
+      "id": "SAT002",
+      "name": "Simple Unsatisfiable",
+      "variables": ["A"],
+      "cnf_clauses": [["A"], ["-A"]],
+      "satisfiable": false,
+      "notes": "A must be both TRUE and FALSE — contradiction"
+    },
+    {
+      "id": "SAT003",
+      "name": "Modus Ponens",
+      "description": "(A → B) ∧ A → must imply B",
+      "variables": ["A", "B"],
+      "cnf_clauses": [["-A", "B"], ["A"]],
+      "satisfiable": true,
+      "satisfying_assignment": {"A": true, "B": true},
+      "notes": "Unit propagation on A=TRUE forces B=TRUE"
+    },
+    {
+      "id": "SAT004",
+      "name": "2-SAT Instance",
+      "variables": ["x1", "x2", "x3"],
+      "cnf_clauses": [["x1", "x2"], ["-x1", "x3"], ["-x2", "-x3"]],
+      "satisfiable": true,
+      "satisfying_assignment": {"x1": true, "x2": false, "x3": true},
+      "notes": "2-SAT: each clause has at most 2 literals; solvable in polynomial time"
+    },
+    {
+      "id": "SAT005",
+      "name": "3-SAT Instance (Satisfiable)",
+      "variables": ["x1", "x2", "x3"],
+      "cnf_clauses": [
+        ["x1", "x2", "x3"],
+        ["-x1", "x2", "x3"],
+        ["x1", "-x2", "x3"],
+        ["x1", "x2", "-x3"]
+      ],
+      "satisfiable": true,
+      "satisfying_assignment": {"x1": true, "x2": true, "x3": true},
+      "notes": "Satisfied by assigning all variables TRUE"
+    },
+    {
+      "id": "SAT006",
+      "name": "Pigeonhole Principle (UNSAT)",
+      "description": "2 pigeons, 1 hole — must be UNSAT",
+      "variables": ["p11", "p12", "p21", "p22"],
+      "cnf_clauses": [
+        ["p11", "p12"],
+        ["p21", "p22"],
+        ["-p11", "-p21"],
+        ["-p12", "-p22"]
+      ],
+      "satisfiable": false,
+      "notes": "Each pigeon must go in a hole, but two pigeons cannot share a hole"
+    },
+    {
+      "id": "SAT007",
+      "name": "Graph 3-Coloring Fragment",
+      "description": "Triangle K3 with 3 colors — should be satisfiable",
+      "variables": ["r1","g1","b1","r2","g2","b2","r3","g3","b3"],
+      "cnf_clauses": [
+        ["r1","g1","b1"],
+        ["r2","g2","b2"],
+        ["r3","g3","b3"],
+        ["-r1","-r2"], ["-g1","-g2"], ["-b1","-b2"],
+        ["-r2","-r3"], ["-g2","-g3"], ["-b2","-b3"],
+        ["-r1","-r3"], ["-g1","-g3"], ["-b1","-b3"]
+      ],
+      "satisfiable": true,
+      "satisfying_assignment": {"r1":true,"g2":true,"b3":true},
+      "notes": "Each node gets one color, adjacent nodes get different colors"
+    },
+    {
+      "id": "SAT008",
+      "name": "Xor-SAT Fragment",
+      "description": "A XOR B XOR C = TRUE",
+      "variables": ["A", "B", "C"],
+      "cnf_clauses": [
+        ["A", "B", "C"],
+        ["A", "-B", "-C"],
+        ["-A", "B", "-C"],
+        ["-A", "-B", "C"]
+      ],
+      "satisfiable": true,
+      "satisfying_assignment": {"A": true, "B": false, "C": false},
+      "notes": "XOR encoded in CNF — odd number of true variables"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "supported_languages": [
+    {
+      "language": "Python",
+      "versions": ["3.8", "3.9", "3.10", "3.11", "3.12"],
+      "runtime": "CPython / PyPy",
+      "file_extensions": [".py", ".pyw"],
+      "execution_command": "python3 {file}",
+      "timeout_seconds": 10,
+      "memory_limit_mb": 256,
+      "features": {
+        "dynamic_typing": true,
+        "garbage_collected": true,
+        "interpreted": true,
+        "multi_paradigm": true
+      },
+      "linters": ["pylint", "flake8", "mypy", "pyflakes"],
+      "formatters": ["black", "autopep8", "isort"],
+      "package_manager": "pip",
+      "notes": "Preferred for data science, scripting, and rapid prototyping"
+    },
+    {
+      "language": "Java",
+      "versions": ["8", "11", "17", "21"],
+      "runtime": "JVM (OpenJDK)",
+      "file_extensions": [".java"],
+      "execution_command": "javac {file} && java {classname}",
+      "timeout_seconds": 15,
+      "memory_limit_mb": 512,
+      "features": {
+        "static_typing": true,
+        "garbage_collected": true,
+        "compiled_to_bytecode": true,
+        "object_oriented": true
+      },
+      "linters": ["Checkstyle", "SpotBugs", "PMD"],
+      "formatters": ["google-java-format"],
+      "package_manager": "Maven / Gradle",
+      "notes": "Strong type system, widely used in enterprise and Android"
+    },
+    {
+      "language": "C",
+      "versions": ["C11", "C17", "C23"],
+      "runtime": "Native (gcc / clang)",
+      "file_extensions": [".c", ".h"],
+      "execution_command": "gcc -o {out} {file} && ./{out}",
+      "timeout_seconds": 5,
+      "memory_limit_mb": 128,
+      "features": {
+        "static_typing": true,
+        "manual_memory": true,
+        "compiled_native": true,
+        "procedural": true
+      },
+      "linters": ["cppcheck", "clang-tidy", "splint"],
+      "formatters": ["clang-format"],
+      "package_manager": "N/A (cmake, make)",
+      "notes": "Low-level, no GC, pointer arithmetic, memory safety must be checked"
+    },
+    {
+      "language": "C++",
+      "versions": ["C++11", "C++14", "C++17", "C++20", "C++23"],
+      "runtime": "Native (g++ / clang++)",
+      "file_extensions": [".cpp", ".cc", ".cxx", ".hpp", ".h"],
+      "execution_command": "g++ -std=c++17 -o {out} {file} && ./{out}",
+      "timeout_seconds": 5,
+      "memory_limit_mb": 256,
+      "features": {
+        "static_typing": true,
+        "manual_memory": true,
+        "compiled_native": true,
+        "multi_paradigm": true,
+        "templates": true
+      },
+      "linters": ["cppcheck", "clang-tidy", "cpplint"],
+      "formatters": ["clang-format"],
+      "package_manager": "vcpkg / Conan",
+      "notes": "Multi-paradigm, RAII, smart pointers recommended for memory safety"
+    },
+    {
+      "language": "JavaScript",
+      "versions": ["ES6", "ES2017", "ES2020", "ES2022", "ES2024"],
+      "runtime": "Node.js (V8 engine)",
+      "file_extensions": [".js", ".mjs", ".cjs"],
+      "execution_command": "node {file}",
+      "timeout_seconds": 10,
+      "memory_limit_mb": 256,
+      "features": {
+        "dynamic_typing": true,
+        "garbage_collected": true,
+        "interpreted_jit": true,
+        "event_driven": true,
+        "prototype_based": true
+      },
+      "linters": ["ESLint", "JSHint", "StandardJS"],
+      "formatters": ["Prettier"],
+      "package_manager": "npm / yarn / pnpm",
+      "notes": "Async/await, event loop, wide ecosystem; TypeScript for static typing"
+    },
+    {
+      "language": "TypeScript",
+      "versions": ["4.x", "5.x"],
+      "runtime": "Compiled to JavaScript, runs on Node.js",
+      "file_extensions": [".ts", ".tsx"],
+      "execution_command": "tsc {file} && node {js_file}",
+      "timeout_seconds": 15,
+      "memory_limit_mb": 256,
+      "features": {
+        "static_typing": true,
+        "structural_typing": true,
+        "compiled_to_js": true,
+        "superset_of_js": true
+      },
+      "linters": ["ESLint with @typescript-eslint"],
+      "formatters": ["Prettier"],
+      "package_manager": "npm / yarn",
+      "notes": "Adds type safety to JavaScript; widely used in production"
+    },
+    {
+      "language": "Go",
+      "versions": ["1.19", "1.20", "1.21", "1.22"],
+      "runtime": "Go runtime (compiled native)",
+      "file_extensions": [".go"],
+      "execution_command": "go run {file}",
+      "timeout_seconds": 10,
+      "memory_limit_mb": 256,
+      "features": {
+        "static_typing": true,
+        "garbage_collected": true,
+        "compiled_native": true,
+        "goroutines": true,
+        "channels": true
+      },
+      "linters": ["golangci-lint", "go vet", "staticcheck"],
+      "formatters": ["gofmt", "goimports"],
+      "package_manager": "Go modules",
+      "notes": "Concurrency-first, simple type system, fast compilation"
+    },
+    {
+      "language": "Rust",
+      "versions": ["1.70+", "stable", "nightly"],
+      "runtime": "Native (rustc / LLVM)",
+      "file_extensions": [".rs"],
+      "execution_command": "rustc {file} -o {out} && ./{out}",
+      "timeout_seconds": 15,
+      "memory_limit_mb": 256,
+      "features": {
+        "static_typing": true,
+        "ownership_model": true,
+        "no_garbage_collector": true,
+        "compiled_native": true,
+        "zero_cost_abstractions": true
+      },
+      "linters": ["clippy", "rustfmt"],
+      "formatters": ["rustfmt"],
+      "package_manager": "Cargo",
+      "notes": "Memory-safe without GC via ownership; prevents data races at compile time"
+    }
+  ],
+  "sandbox_config": {
+    "allowed_syscalls": "read, write, open, close, mmap, brk, exit",
+    "network_access": false,
+    "filesystem_access": "sandboxed_tmpdir_only",
+    "process_isolation": "container or seccomp",
+    "max_output_bytes": 65536,
+    "max_threads": 4
+  }
+}

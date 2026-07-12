@@ -1,0 +1,88 @@
+{
+  "algorithm_complexities": [
+    {
+      "category": "Sorting",
+      "algorithms": [
+        {"name": "Bubble Sort", "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)", "stable": true},
+        {"name": "Selection Sort", "best": "O(n²)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)", "stable": false},
+        {"name": "Insertion Sort", "best": "O(n)", "average": "O(n²)", "worst": "O(n²)", "space": "O(1)", "stable": true},
+        {"name": "Merge Sort", "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(n)", "stable": true},
+        {"name": "Quick Sort", "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n²)", "space": "O(log n)", "stable": false},
+        {"name": "Heap Sort", "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(1)", "stable": false},
+        {"name": "Counting Sort", "best": "O(n+k)", "average": "O(n+k)", "worst": "O(n+k)", "space": "O(k)", "stable": true, "notes": "k = range of values"},
+        {"name": "Radix Sort", "best": "O(nk)", "average": "O(nk)", "worst": "O(nk)", "space": "O(n+k)", "stable": true, "notes": "k = number of digits"},
+        {"name": "Tim Sort", "best": "O(n)", "average": "O(n log n)", "worst": "O(n log n)", "space": "O(n)", "stable": true, "notes": "Python's built-in sort"}
+      ]
+    },
+    {
+      "category": "Searching",
+      "algorithms": [
+        {"name": "Linear Search", "best": "O(1)", "average": "O(n)", "worst": "O(n)", "space": "O(1)"},
+        {"name": "Binary Search", "best": "O(1)", "average": "O(log n)", "worst": "O(log n)", "space": "O(1)", "notes": "Requires sorted array"},
+        {"name": "Jump Search", "best": "O(1)", "average": "O(√n)", "worst": "O(√n)", "space": "O(1)"},
+        {"name": "Interpolation Search", "best": "O(log log n)", "average": "O(log log n)", "worst": "O(n)", "space": "O(1)"},
+        {"name": "Exponential Search", "best": "O(1)", "average": "O(log n)", "worst": "O(log n)", "space": "O(1)"}
+      ]
+    },
+    {
+      "category": "Graph Algorithms",
+      "algorithms": [
+        {"name": "BFS", "time": "O(V+E)", "space": "O(V)", "notes": "V = vertices, E = edges"},
+        {"name": "DFS", "time": "O(V+E)", "space": "O(V)", "notes": "Recursive stack space"},
+        {"name": "Dijkstra (min-heap)", "time": "O((V+E) log V)", "space": "O(V)"},
+        {"name": "Dijkstra (array)", "time": "O(V²)", "space": "O(V)"},
+        {"name": "Bellman-Ford", "time": "O(V×E)", "space": "O(V)", "notes": "Handles negative weights"},
+        {"name": "Floyd-Warshall", "time": "O(V³)", "space": "O(V²)", "notes": "All-pairs shortest path"},
+        {"name": "Prim's MST (min-heap)", "time": "O(E log V)", "space": "O(V)"},
+        {"name": "Kruskal's MST", "time": "O(E log E)", "space": "O(V)"},
+        {"name": "Topological Sort (DFS)", "time": "O(V+E)", "space": "O(V)"},
+        {"name": "Tarjan's SCC", "time": "O(V+E)", "space": "O(V)"},
+        {"name": "A* Search", "time": "O(E log V)", "space": "O(V)", "notes": "With good heuristic"}
+      ]
+    },
+    {
+      "category": "Tree Operations",
+      "algorithms": [
+        {"name": "BST Search", "best": "O(log n)", "average": "O(log n)", "worst": "O(n)", "notes": "Worst if unbalanced"},
+        {"name": "BST Insert", "best": "O(log n)", "average": "O(log n)", "worst": "O(n)"},
+        {"name": "AVL Tree Operations", "time": "O(log n)", "space": "O(log n)"},
+        {"name": "Red-Black Tree Operations", "time": "O(log n)", "space": "O(log n)"},
+        {"name": "Heap Insert", "time": "O(log n)", "space": "O(1)"},
+        {"name": "Heap Extract Min/Max", "time": "O(log n)", "space": "O(1)"},
+        {"name": "Heapify (build heap)", "time": "O(n)", "space": "O(1)"},
+        {"name": "Trie Insert/Search", "time": "O(m)", "notes": "m = key length"}
+      ]
+    },
+    {
+      "category": "Dynamic Programming",
+      "algorithms": [
+        {"name": "Fibonacci (memoized)", "time": "O(n)", "space": "O(n)"},
+        {"name": "Fibonacci (tabulated)", "time": "O(n)", "space": "O(1)"},
+        {"name": "Longest Common Subsequence", "time": "O(m×n)", "space": "O(m×n)"},
+        {"name": "0/1 Knapsack", "time": "O(n×W)", "space": "O(n×W)", "notes": "W = capacity"},
+        {"name": "Coin Change", "time": "O(n×amount)", "space": "O(amount)"},
+        {"name": "Edit Distance (Levenshtein)", "time": "O(m×n)", "space": "O(m×n)"},
+        {"name": "Matrix Chain Multiplication", "time": "O(n³)", "space": "O(n²)"},
+        {"name": "Longest Increasing Subsequence", "time": "O(n log n)", "space": "O(n)"}
+      ]
+    },
+    {
+      "category": "String Algorithms",
+      "algorithms": [
+        {"name": "Naive Pattern Matching", "time": "O(n×m)", "space": "O(1)"},
+        {"name": "KMP Pattern Matching", "time": "O(n+m)", "space": "O(m)"},
+        {"name": "Rabin-Karp", "time": "O(n+m) average", "space": "O(1)"},
+        {"name": "Boyer-Moore", "time": "O(n/m) best", "space": "O(m)"},
+        {"name": "Z-Algorithm", "time": "O(n+m)", "space": "O(n+m)"}
+      ]
+    },
+    {
+      "category": "Hashing",
+      "algorithms": [
+        {"name": "Hash Table Lookup", "best": "O(1)", "average": "O(1)", "worst": "O(n)", "notes": "Worst with all collisions"},
+        {"name": "Hash Table Insert", "best": "O(1)", "average": "O(1)", "worst": "O(n)"},
+        {"name": "Hash Table Delete", "best": "O(1)", "average": "O(1)", "worst": "O(n)"}
+      ]
+    }
+  ]
+}

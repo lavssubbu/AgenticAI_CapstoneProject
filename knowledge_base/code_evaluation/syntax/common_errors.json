@@ -1,0 +1,140 @@
+{
+  "common_syntax_errors": [
+    {
+      "language": "Python",
+      "error_type": "SyntaxError",
+      "pattern": "Missing colon after if/for/while/def/class",
+      "example": "if x > 0\n    print(x)",
+      "error_message": "SyntaxError: expected ':'",
+      "fix": "Add ':' at end of if/for/while/def/class line"
+    },
+    {
+      "language": "Python",
+      "error_type": "IndentationError",
+      "pattern": "Mixed tabs and spaces",
+      "example": "def foo():\n\t    pass",
+      "error_message": "IndentationError: inconsistent use of tabs and spaces in indentation",
+      "fix": "Use 4 spaces consistently (configure editor to convert tabs to spaces)"
+    },
+    {
+      "language": "Python",
+      "error_type": "SyntaxError",
+      "pattern": "Unmatched parenthesis or bracket",
+      "example": "result = (1 + 2 * (3 + 4)",
+      "error_message": "SyntaxError: '(' was never closed",
+      "fix": "Check all opening brackets have matching closing brackets"
+    },
+    {
+      "language": "Python",
+      "error_type": "NameError",
+      "pattern": "Variable used before assignment",
+      "example": "print(x)\nx = 5",
+      "error_message": "NameError: name 'x' is not defined",
+      "fix": "Declare and assign variable before using it"
+    },
+    {
+      "language": "Python",
+      "error_type": "TypeError",
+      "pattern": "Wrong type operation",
+      "example": "result = '5' + 5",
+      "error_message": "TypeError: can only concatenate str (not 'int') to str",
+      "fix": "Convert types: int('5') + 5 or '5' + str(5)"
+    },
+    {
+      "language": "Python",
+      "error_type": "AttributeError",
+      "pattern": "Method called on wrong type",
+      "example": "x = 5\nx.append(1)",
+      "error_message": "AttributeError: 'int' object has no attribute 'append'",
+      "fix": "Check variable type before calling methods"
+    },
+    {
+      "language": "Python",
+      "error_type": "IndexError",
+      "pattern": "Array access out of bounds",
+      "example": "arr = [1,2,3]\nprint(arr[5])",
+      "error_message": "IndexError: list index out of range",
+      "fix": "Check index is within range: 0 <= i < len(arr)"
+    },
+    {
+      "language": "Java",
+      "error_type": "CompilationError",
+      "pattern": "Missing semicolon",
+      "example": "int x = 5\nSystem.out.println(x);",
+      "error_message": "error: ';' expected",
+      "fix": "Add semicolon at end of statement"
+    },
+    {
+      "language": "Java",
+      "error_type": "CompilationError",
+      "pattern": "Missing return statement",
+      "example": "int add(int a, int b) {\n    int sum = a + b;\n}",
+      "error_message": "error: missing return statement",
+      "fix": "Add 'return sum;' before closing brace"
+    },
+    {
+      "language": "Java",
+      "error_type": "NullPointerException",
+      "pattern": "Method call on null object",
+      "example": "String s = null;\nint len = s.length();",
+      "error_message": "NullPointerException at line 2",
+      "fix": "Add null check: if (s != null) before calling methods"
+    },
+    {
+      "language": "Java",
+      "error_type": "CompilationError",
+      "pattern": "Type mismatch",
+      "example": "int x = \"hello\";",
+      "error_message": "error: incompatible types: String cannot be converted to int",
+      "fix": "Use correct type: String x = \"hello\";"
+    },
+    {
+      "language": "C",
+      "error_type": "CompilationError",
+      "pattern": "Missing variable declaration type",
+      "example": "x = 5;\nprintf(\"%d\", x);",
+      "error_message": "error: 'x' undeclared (first use in this function)",
+      "fix": "Declare with type: int x = 5;"
+    },
+    {
+      "language": "C",
+      "error_type": "RuntimeError",
+      "pattern": "Buffer overflow / array out of bounds",
+      "example": "int arr[5];\narr[10] = 1;  // undefined behavior",
+      "error_message": "Segmentation fault (SIGSEGV)",
+      "fix": "Always check array bounds before access"
+    },
+    {
+      "language": "C",
+      "error_type": "CompilationError",
+      "pattern": "Missing #include for printf",
+      "example": "int main() {\n    printf(\"Hello\");\n}",
+      "error_message": "warning: implicit declaration of function 'printf'",
+      "fix": "Add #include <stdio.h> at top"
+    },
+    {
+      "language": "JavaScript",
+      "error_type": "ReferenceError",
+      "pattern": "Variable used before declaration (var hoisting)",
+      "example": "console.log(x);\nvar x = 5;",
+      "error_message": "undefined (not ReferenceError due to hoisting)",
+      "fix": "Use 'let' or 'const' instead of 'var'; declare before use"
+    },
+    {
+      "language": "JavaScript",
+      "error_type": "TypeError",
+      "pattern": "Method call on undefined",
+      "example": "let obj = {};\nobj.items.forEach(x => console.log(x));",
+      "error_message": "TypeError: Cannot read properties of undefined (reading 'forEach')",
+      "fix": "Check obj.items exists: if (obj.items) { obj.items.forEach(...) }"
+    },
+    {
+      "language": "JavaScript",
+      "error_type": "SyntaxError",
+      "pattern": "Unexpected token due to async/await",
+      "example": "function fetchData() {\n    const data = await fetch(url);\n}",
+      "error_message": "SyntaxError: await is only valid in async functions",
+      "fix": "Mark function as async: async function fetchData()"
+    }
+  ]
+}

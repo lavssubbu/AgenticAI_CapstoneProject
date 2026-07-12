@@ -1,0 +1,214 @@
+{
+  "known_equivalence_pairs": [
+    {
+      "id": "EQ001",
+      "expression_a": "A → B",
+      "expression_b": "¬A ∨ B",
+      "law": "Implication Elimination",
+      "category": "implication"
+    },
+    {
+      "id": "EQ002",
+      "expression_a": "A → B",
+      "expression_b": "¬B → ¬A",
+      "law": "Contrapositive",
+      "category": "implication"
+    },
+    {
+      "id": "EQ003",
+      "expression_a": "¬(A ∧ B)",
+      "expression_b": "¬A ∨ ¬B",
+      "law": "De Morgan's Law (AND)",
+      "category": "demorgan"
+    },
+    {
+      "id": "EQ004",
+      "expression_a": "¬(A ∨ B)",
+      "expression_b": "¬A ∧ ¬B",
+      "law": "De Morgan's Law (OR)",
+      "category": "demorgan"
+    },
+    {
+      "id": "EQ005",
+      "expression_a": "A ↔ B",
+      "expression_b": "(A → B) ∧ (B → A)",
+      "law": "Biconditional Expansion",
+      "category": "biconditional"
+    },
+    {
+      "id": "EQ006",
+      "expression_a": "A ↔ B",
+      "expression_b": "(A ∧ B) ∨ (¬A ∧ ¬B)",
+      "law": "Biconditional as Conjunction of Cases",
+      "category": "biconditional"
+    },
+    {
+      "id": "EQ007",
+      "expression_a": "¬¬A",
+      "expression_b": "A",
+      "law": "Double Negation Elimination",
+      "category": "negation"
+    },
+    {
+      "id": "EQ008",
+      "expression_a": "A ∧ (B ∨ C)",
+      "expression_b": "(A ∧ B) ∨ (A ∧ C)",
+      "law": "Distributive Law (AND over OR)",
+      "category": "distributive"
+    },
+    {
+      "id": "EQ009",
+      "expression_a": "A ∨ (B ∧ C)",
+      "expression_b": "(A ∨ B) ∧ (A ∨ C)",
+      "law": "Distributive Law (OR over AND)",
+      "category": "distributive"
+    },
+    {
+      "id": "EQ010",
+      "expression_a": "A ∧ (A ∨ B)",
+      "expression_b": "A",
+      "law": "Absorption Law",
+      "category": "absorption"
+    },
+    {
+      "id": "EQ011",
+      "expression_a": "A ∨ (A ∧ B)",
+      "expression_b": "A",
+      "law": "Absorption Law",
+      "category": "absorption"
+    },
+    {
+      "id": "EQ012",
+      "expression_a": "A ⊕ B",
+      "expression_b": "(A ∨ B) ∧ ¬(A ∧ B)",
+      "law": "XOR Expansion",
+      "category": "xor"
+    },
+    {
+      "id": "EQ013",
+      "expression_a": "A ⊕ B",
+      "expression_b": "(A ∧ ¬B) ∨ (¬A ∧ B)",
+      "law": "XOR as Exclusive Disjunction",
+      "category": "xor"
+    },
+    {
+      "id": "EQ014",
+      "expression_a": "¬(A ↔ B)",
+      "expression_b": "A ⊕ B",
+      "law": "Negation of IFF equals XOR",
+      "category": "biconditional"
+    },
+    {
+      "id": "EQ015",
+      "expression_a": "A ↑ B",
+      "expression_b": "¬(A ∧ B)",
+      "law": "NAND Definition",
+      "category": "nand"
+    },
+    {
+      "id": "EQ016",
+      "expression_a": "A ↓ B",
+      "expression_b": "¬(A ∨ B)",
+      "law": "NOR Definition",
+      "category": "nor"
+    },
+    {
+      "id": "EQ017",
+      "expression_a": "A ↑ A",
+      "expression_b": "¬A",
+      "law": "NAND Self = NOT",
+      "category": "nand"
+    },
+    {
+      "id": "EQ018",
+      "expression_a": "A ↓ A",
+      "expression_b": "¬A",
+      "law": "NOR Self = NOT",
+      "category": "nor"
+    },
+    {
+      "id": "EQ019",
+      "expression_a": "A → (B → C)",
+      "expression_b": "(A ∧ B) → C",
+      "law": "Exportation / Currying",
+      "category": "implication"
+    },
+    {
+      "id": "EQ020",
+      "expression_a": "¬(A → B)",
+      "expression_b": "A ∧ ¬B",
+      "law": "Negation of Implication",
+      "category": "implication"
+    },
+    {
+      "id": "EQ021",
+      "expression_a": "A ∧ TRUE",
+      "expression_b": "A",
+      "law": "Identity Law (AND)",
+      "category": "identity"
+    },
+    {
+      "id": "EQ022",
+      "expression_a": "A ∨ FALSE",
+      "expression_b": "A",
+      "law": "Identity Law (OR)",
+      "category": "identity"
+    },
+    {
+      "id": "EQ023",
+      "expression_a": "A ∧ FALSE",
+      "expression_b": "FALSE",
+      "law": "Null Law (AND)",
+      "category": "null"
+    },
+    {
+      "id": "EQ024",
+      "expression_a": "A ∨ TRUE",
+      "expression_b": "TRUE",
+      "law": "Null Law (OR)",
+      "category": "null"
+    },
+    {
+      "id": "EQ025",
+      "expression_a": "A ∧ A",
+      "expression_b": "A",
+      "law": "Idempotent Law (AND)",
+      "category": "idempotent"
+    },
+    {
+      "id": "EQ026",
+      "expression_a": "A ∨ A",
+      "expression_b": "A",
+      "law": "Idempotent Law (OR)",
+      "category": "idempotent"
+    },
+    {
+      "id": "EQ027",
+      "expression_a": "A ∧ ¬A",
+      "expression_b": "FALSE",
+      "law": "Complement Law (AND) / Non-Contradiction",
+      "category": "complement"
+    },
+    {
+      "id": "EQ028",
+      "expression_a": "A ∨ ¬A",
+      "expression_b": "TRUE",
+      "law": "Complement Law (OR) / Excluded Middle",
+      "category": "complement"
+    },
+    {
+      "id": "EQ029",
+      "expression_a": "A ∨ (¬A ∧ B)",
+      "expression_b": "A ∨ B",
+      "law": "Simplification",
+      "category": "absorption"
+    },
+    {
+      "id": "EQ030",
+      "expression_a": "A ∧ (¬A ∨ B)",
+      "expression_b": "A ∧ B",
+      "law": "Simplification",
+      "category": "absorption"
+    }
+  ]
+}
